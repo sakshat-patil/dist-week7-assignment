@@ -1,0 +1,13 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: discovery-client
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: false   # Client doesn't need to be discoverable
+    fetch-registry: true          # But it DOES need to fetch the registry

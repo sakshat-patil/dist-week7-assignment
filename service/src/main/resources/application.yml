@@ -1,0 +1,14 @@
+server:
+  port: 8081   # Override via CLI for second instance: --server.port=8082
+
+spring:
+  application:
+    name: greeting-service   # This is the service name Eureka clients use to discover
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    instance-id: ${spring.application.name}:${server.port}
+    prefer-ip-address: true
